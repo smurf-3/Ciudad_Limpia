@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Punto Limpio · Recicla y gana premios</title>
+<meta name="claude:search" content="Página de un programa de reciclaje con safacones inteligentes. La persona crea una cuenta, escanea un código QR al tirar basura y gana puntos según cuánto tarda el residuo en degradarse. Los puntos se canjean por premios o sorteos. Incluye simulador, catálogo y sorteos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f8f5;--surf:#fff;--ink:#10302b;--mute:#4d6b65;--line:#cfe0da;--brand:#0b8a84;--brand-ink:#fff;--pop:#d4f04a;--pop-ink:#10302b;--warn:#b3402a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1d1a;--surf:#12302b;--ink:#e6f4ef;--mute:#9bbab3;--line:#24504a;--brand:#35c9c1;--brand-ink:#06201d;--pop:#d4f04a;--pop-ink:#10302b;--warn:#ff9a83;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1d1a;--surf:#12302b;--ink:#e6f4ef;--mute:#9bbab3;--line:#24504a;--brand:#35c9c1;--brand-ink:#06201d;--warn:#ff9a83;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px}
+.logo{font:800 22px "Bricolage Grotesque",sans-serif}
+nav a{color:var(--ink);text-decoration:none;margin-left:16px;font-weight:500}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:36px 0 56px}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.02em}
+.hero p{max-width:46ch;color:var(--mute);font-size:19px}
+.btn{display:inline-block;border:0;border-radius:999px;padding:13px 24px;font:700 16px "DM Sans",sans-serif;background:var(--brand);color:var(--brand-ink);cursor:pointer;text-decoration:none}
+.btn.pop{background:var(--pop);color:var(--pop-ink)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.bin{background:var(--brand);border-radius:28px 28px 20px 20px;padding:22px;color:var(--brand-ink);max-width:340px;margin:auto;width:100%}
+.bin .lid{height:14px;background:var(--pop);border-radius:8px;margin:-8px -8px 18px}
+.bin .qr{background:#fff;border-radius:12px;padding:12px;width:130px;margin:0 0 14px}
+.bin .qr svg{display:block;width:100%}
+.bin b{font:800 26px "Bricolage Grotesque",sans-serif;display:block}
+section{padding:48px 0;border-top:1px solid var(--line)}
+section>h2{font-size:clamp(30px,4.5vw,44px);margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:60ch}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding-top:14px;border-top:4px solid var(--brand)}
+.steps li::before{content:"Paso " counter(s);font-weight:700;color:var(--brand);display:block}
+.steps b{display:block;font:700 19px "Bricolage Grotesque",sans-serif}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:24px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+label{display:block;font-weight:500;margin:0 0 14px}
+input,select{display:block;width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.bal{font:800 56px "Bricolage Grotesque",sans-serif;color:var(--brand)}
+.msg{min-height:1.5em;margin:12px 0 0;font-weight:500}
+.msg.err{color:var(--warn)}
+.wrapx{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{border:0;border-radius:999px;padding:9px 18px;background:var(--surf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font:500 15px "DM Sans",sans-serif;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.item{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.item .em{font-size:44px;line-height:1}
+.item h3{font-size:20px}
+.item small{color:var(--mute)}
+.pts{font-weight:700;color:var(--brand);margin-top:auto}
+.raffle{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.log{margin:14px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+footer{padding:32px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:760px){.hero,.cols,.raffle{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}nav a{margin-left:10px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">Punto Limpio</div><nav><a href="#como">Cómo funciona</a><a href="#cuenta">Mi cuenta</a><a href="#premios">Premios</a></nav></header>
+
+<div class="hero">
+<div>
+<h1>Tira la basura bien y llévate un premio.</h1>
+<p>Cada safacón inteligente de parques y espacios públicos lee tu código QR y te da puntos. Mientras más contamine lo que depositas, más puntos ganas.</p>
+<p><a class="btn" href="#cuenta">Crear mi cuenta</a> <a class="btn ghost" href="#premios">Ver premios</a></p>
+</div>
+<div class="bin" aria-hidden="true"><div class="lid"></div>
+<div class="qr"><svg viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="#10302b" d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM4 4h1v1H4zM6 4h1v2H6zM5 6h1v1H5zM3 3h1v2H3zM3 6h1v1H3z"/><path fill="#fff" d="M1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1z"/></svg></div>
+<b>Escanea y gana</b>Safacón inteligente</div>
+</div>
+
+<section id="como">
+<h2>Así funciona</h2>
+<p class="sub">Cuatro pasos desde que llegas al parque hasta que recibes tu premio.</p>
+<ol class="steps">
+<li><b>Crea tu cuenta</b>Regístrate en la web con tus datos.</li>
+<li><b>Escanea el QR</b>Hazlo desde tu cuenta en el safacón.</li>
+<li><b>Deposita</b>El safacón identifica el residuo y suma puntos.</li>
+<li><b>Canjea</b>Cambia tus puntos por premios o boletos de sorteo.</li>
+</ol>
+</section>
+
+<section id="cuenta">
+<h2>Mi cuenta y simulador</h2>
+<p class="sub">Esto es una demostración: prueba cómo se acumulan los puntos. Los datos se guardan solo en tu navegador.</p>
+<div class="cols">
+<div class="panel" id="reg">
+<h3>Crear cuenta</h3><br>
+<label>Nombre completo<input id="nom" autocomplete="name"></label>
+<label>Correo electrónico<input id="cor" type="email" autocomplete="email"></label>
+<label>Ciudad o sector<input id="ciu" autocomplete="address-level2"></label>
+<button class="btn" id="bReg">Crear cuenta</button>
+<p class="msg" id="mReg" role="status"></p>
+</div>
+<div class="panel">
+<h3>Depositar basura</h3>
+<p class="bal" id="bal">0</p><div style="margin:-8px 0 14px;color:var(--mute)" id="who">Crea tu cuenta para empezar.</div>
+<label>Safacón escaneado<select id="saf"><option>Parque Central</option><option>Malecón</option><option>Playa Bayahibe</option><option>Plaza de la escuela</option></select></label>
+<label>Tipo de residuo<select id="res"></select></label>
+<button class="btn pop" id="bDep" disabled>Escanear QR y depositar</button>
+<p class="msg" id="mDep" role="status"></p>
+<ul class="log" id="log"></ul>
+</div>
+</div>
+<div class="panel wrapx" style="margin-top:24px"><h3>Tabla de puntos</h3>
+<table><thead><tr><th>Residuo</th><th>Tarda en degradarse</th><th>Puntos</th></tr></thead><tbody id="tbl"></tbody></table></div>
+</section>
+
+<section id="premios">
+<h2>Catálogo de premios</h2>
+<p class="sub">Premios para todos los gustos. Cámbialos directo o juega por ellos en el sorteo.</p>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="cat"></div>
+<div class="panel raffle" style="margin-top:28px">
+<div><h3>Sorteo mensual</h3><p style="margin:6px 0 0;color:var(--mute)">Cada boleto cuesta 300 puntos. Tienes <b id="tk">0</b> boletos para el próximo sorteo.</p></div>
+<button class="btn" id="bTk" disabled>Comprar boleto</button>
+</div>
+<p class="msg" id="mCat" role="status"></p>
+</section>
+<footer>Punto Limpio es una idea en desarrollo. Los puntos y premios de esta página son de ejemplo.</footer>
+</div>
+<script>
+var RES=[["Papel o cartón","2 a 5 meses",5,"📄"],["Cáscaras y restos de comida","1 a 2 meses",3,"🍌"],["Colilla de cigarrillo","10 años",40,"🚬"],["Bolsa plástica","20 años",30,"🛍️"],["Botella plástica","450 años",50,"🧴"],["Lata de aluminio","200 años",45,"🥫"],["Envase de vidrio","Más de 4.000 años",70,"🍾"],["Pila o batería","Más de 100 años",90,"🔋"]];
+var CAT=[["Tecnología","🎮","Consola de videojuegos","Nueva generación",14000],["Tecnología","🎧","Audífonos inalámbricos","Con cancelación de ruido",2800],["Tecnología","📺","Smart TV 43 pulgadas","Con apps de streaming",15000],["Ropa y calzado","👟","Tenis deportivos","Elige tu marca y talla",4500],["Ropa y calzado","🎒","Mochila resistente","Para la escuela o el trabajo",1300],["Hogar","🍹","Licuadora","Potente y fácil de limpiar",3000],["Hogar","🍳","Freidora de aire","Cocina con menos aceite",5200],["Hogar","❄️","Abanico de pedestal","Para las noches calurosas",1800],["Deporte","🚲","Bicicleta de montaña","21 velocidades",9500],["Deporte","⚽","Balón profesional","Para jugar con el barrio",900]];
+var S={u:null,pts:0,tk:0,filt:"Todos"};
+var $=function(i){return document.getElementById(i)};
+try{var raw=localStorage.getItem("pl");if(raw){var o=JSON.parse(raw);if(o&&o.u){S.u=o.u;S.pts=o.pts|0;S.tk=o.tk|0}}}catch(e){}
+function save(){try{localStorage.setItem("pl",JSON.stringify({u:S.u,pts:S.pts,tk:S.tk}))}catch(e){}}
+function say(id,t,err){var m=$(id);m.textContent=t;m.className="msg"+(err?" err":"")}
+function fmt(n){return n.toLocaleString("es-DO")}
+function draw(){
+$("bal").textContent=fmt(S.pts)+" pts";
+$("who").textContent=S.u?("Hola, "+S.u.n.split(" ")[0]+". "+S.u.c):"Crea tu cuenta para empezar.";
+$("bDep").disabled=!S.u;$("tk").textContent=S.tk;$("bTk").disabled=!S.u||S.pts<300;
+var b=document.querySelectorAll("[data-c]");for(var i=0;i<b.length;i++)b[i].disabled=!S.u||S.pts<+b[i].dataset.c}
+function cat(){
+var f=["Todos"];CAT.forEach(function(c){if(f.indexOf(c[0])<0)f.push(c[0])});
+$("tabs").innerHTML=f.map(function(x){return '<button class="tab" aria-pressed="'+(x==S.filt)+'" data-f="'+x+'">'+x+'</button>'}).join("");
+$("cat").innerHTML=CAT.filter(function(c){return S.filt=="Todos"||c[0]==S.filt}).map(function(c){return '<div class="item"><div class="em" aria-hidden="true">'+c[1]+'</div><h3>'+c[2]+'</h3><small>'+c[3]+'</small><div class="pts">'+fmt(c[4])+' puntos</div><button class="btn" data-c="'+c[4]+'" data-n="'+c[2]+'">Canjear</button></div>'}).join("");
+draw()}
+$("res").innerHTML=RES.map(function(r,i){return '<option value="'+i+'">'+r[3]+" "+r[0]+"</option>"}).join("");
+$("tbl").innerHTML=RES.slice().sort(function(a,b){return b[2]-a[2]}).map(function(r){return "<tr><td>"+r[3]+" "+r[0]+"</td><td>"+r[1]+"</td><td><b>"+r[2]+"</b></td></tr>"}).join("");
+$("bReg").onclick=function(){
+var n=$("nom").value.trim(),c=$("cor").value.trim(),y=$("ciu").value.trim();
+if(!n||!/^\S+@\S+\.\S+$/.test(c)){say("mReg","Escribe tu nombre y un correo válido.",1);return}
+S.u={n:n,e:c,c:y};S.pts=0;S.tk=0;save();say("mReg","Cuenta creada. Ya puedes depositar basura.");draw()};
+$("bDep").onclick=function(){
+var r=RES[+$("res").value];S.pts+=r[2];save();
+var li=document.createElement("li");li.textContent="+"+r[2]+" puntos por "+r[0].toLowerCase()+" en "+$("saf").value;
+$("log").insertBefore(li,$("log").firstChild);if($("log").children.length>4)$("log").removeChild($("log").lastChild);
+say("mDep","QR leído. Ganaste "+r[2]+" puntos. Gracias por cuidar el planeta.");draw()};
+$("bTk").onclick=function(){if(S.pts<300)return;S.pts-=300;S.tk++;save();say("mCat","Boleto comprado. Ya participas en el sorteo del mes.");draw()};
+$("tabs").onclick=function(e){var f=e.target.dataset.f;if(f){S.filt=f;cat()}};
+$("cat").onclick=function(e){var c=+e.target.dataset.c;if(!c||S.pts<c)return;S.pts-=c;save();say("mCat","Canje listo: "+e.target.dataset.n+". Te enviaremos los detalles por correo.");draw()};
+if(S.u){$("nom").value=S.u.n;$("cor").value=S.u.e;$("ciu").value=S.u.c}
+cat();
+</script>
+</body>
+</html>
